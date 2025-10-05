@@ -25,11 +25,13 @@ window.onload = () => {
         let idNum = 0;
         for(let column = 0; column < countBomArr.length ; column++){
             const trTag = document.createElement('tr');
-            trTag.setAttribute('id', column);
+            // trTag.setAttribute('id', column);
             for(let row = 0; row < countBomArr[column].length; row++){
                 const tdTag = document.createElement('td');
                 tdTag.setAttribute('id', idNum++);
-                tdTag.setAttribute('data', `${column},${row}`)
+                tdTag.setAttribute('class', 'cover')
+                tdTag.setAttribute('data-y', `${column}`);
+                tdTag.setAttribute('data-x', `${row}`);
                 tdTag.setAttribute('onclick', 'checkValue(event, bomArr)');
                 tdTag.setAttribute('value', countBomArr[column][row]);
                 console.log(typeof(countBomArr[column][row]))
@@ -86,26 +88,7 @@ function createRandomBomArr(count, columns, rows ) {
 
 // value属性の値をセットするための配列を作成
 function addAttributeArr(rows, columns, bomArr) {
-    // console.log(bomArr)
-    // const attributeArr = [];
-    // let idNum = 0;
-    // // まずは、爆弾を設置
-    // for (let row = 0; row < rows; row++) {
-    //     let a =[];
-    //     for (let column = 0; column < columns; column++) {
-    //         if(bomArr.includes(idNum)){
-    //             a.push('bom');
-    //         } else {
-    //             a.push('');
-    //         }
-    //         // console.log(a)
-    //         idNum++;
-    //     }
-    //     attributeArr.push(a)
-    // }
-    console.log(bomArr.length)
-
-    // 次に、各要素の爆弾カウント数を計算して格納する
+    // 各要素の爆弾カウント数を計算して格納する
     for (let column = 0; column < bomArr.length; column++) {
         console.log('bomArrを使ってカウント開始')
         for(let row = 0; row < bomArr[column].length; row++){
@@ -180,11 +163,11 @@ function addAttributeArr(rows, columns, bomArr) {
     return bomArr;
 }
 
-// マスをクリックした際の値の判定処理
-function checkValue(event, bomArr) {
+function checkValue(event) {
     const targetTd = event.target;
     const targetValue = targetTd.getAttribute('value');
-    const data = targetTd.getAttribute('data');
+
+    targetTd.classList.remove('cover');
 
     // 爆弾をクリックした際のゲームオーバーの表示
     if(targetValue === 'bom'){
@@ -193,63 +176,14 @@ function checkValue(event, bomArr) {
         for(let td = 0; td < allTdTag.length; td++){
             const tdTag = document.getElementById(td);
             if(tdTag.getAttribute('value') === 'bom'){
+                tdTag.classList.remove('cover');
                 tdTag.innerText = "💣";
             }
         }
         const result = document.querySelector('p');
         console.log(result)
         result.innerText = 'ゲームオーバー！';
-    } else if(targetValue === '0') {
-        const dataArr = data.split(","); //[y,x]
-        const targetY = dataArr[0];
-        const targetX = dataArr[1];
-        console.log(targetY, targetX)
-        targetTd.innerText = targetValue;
     } else {
         targetTd.innerText = targetValue;
     }
 }
-// function checkValue(event) {
-//     const targetTd = event.target;
-//     const targetValue = targetTd.getAttribute('value');
-//     const data = targetTd.getAttribute('data');
-//     console.log(typeof(data))
-
-//     // 爆弾をクリックした際のゲームオーバーの表示
-//     if(targetValue === 'bom'){
-//         targetTd.innerText = "💣";
-//         const allTdTag = document.querySelectorAll('td');
-//         for(let td = 0; td < allTdTag.length; td++){
-//             const tdTag = document.getElementById(td);
-//             if(tdTag.getAttribute('value') === 'bom'){
-//                 tdTag.innerText = "💣";
-//             }
-//         }
-//         const result = document.querySelector('p');
-//         console.log(result)
-//         result.innerText = 'ゲームオーバー！';
-//     } else {
-//         targetTd.innerText = targetValue;
-//     }
-// }
-
-
-// console.log(randomBomArr(3)); // [2,6,10]
-
-
-// 5×5 爆弾4個で実装
-// step1:まずは爆弾を入れるためのidの数字を４つランダム取得する
-  // 1-1 実際のマスの要素数の数字を１から順に配列に格納する
-  // 1-2 1-1で作成した配列の数字をランダムに入れ替える
-  // 1-3 爆弾の個数だけ、数字の配列の最初から取得する
-// step2:それぞれのマスの属性を管理するための管理配列を作成する（引数に、columnsとrows、爆弾のID番号配列を指定する）
-  // 2-1 まずは管理配列内に、爆弾の対象要素の値を「bom」、それ以外の値を「''」に変更する
-  // 2-2 1で作成した配列を structuredClone()を使用してティープコピーする
-  // 2-3 コピーした配列を使用して、それぞれの要素のvalue属性に追加する爆弾のカウント数を値をセットする
-    // tableタグを取得
-    // 繰り返し処理でtrを作成する
-      // trタグを作成
-      // tableタグにappendする
-      // trタグに格納するtdタグを作成する
-        // step１で作成した
-
